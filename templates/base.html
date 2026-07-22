@@ -1,0 +1,264 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr" x-data="{ mobileMenu: false }">
+
+    <head>
+
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>{% block title %}Bibliothèque Digitale | UNIKAL{% endblock %}</title>
+        <!-- Google Fonts pour plus de classe -->
+        <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap"
+            rel="stylesheet">
+        <script src="{% static 'src/js/htmx.min.js' %}"></script>
+        <script defer src="{% static 'src/js/collapse.min.js' %}"></script>
+        <script defer src="{% static 'src/js/alpine.min.js' %}"></script>
+        <link rel="stylesheet" href="{% static 'dist/output.css' %}">
+        <!-- Scripts & Styles -->
+        <script src="https://cdn.tailwindcss.com"></script>
+        <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+        <script src="https://unpkg.com/lucide@latest"></script>
+        <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.x.x/dist/cdn.min.js"></script>
+        <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+        <style>
+            [x-cloak] {
+                display: none !important;
+            }
+
+            body {
+                font-family: 'Plus Jakarta Sans', sans-serif;
+            }
+
+            .unikal-blue {
+                background: linear-gradient(135deg, #003366 0%, #001f40 100%);
+            }
+
+            .unikal-text {
+                color: #003366;
+            }
+
+            .glass {
+                background: rgba(255, 255, 255, 0.95);
+                backdrop-filter: blur(10px);
+            }
+        </style>
+    </head>
+
+    <body class="bg-[#F8FAFC] text-gray-900 overflow-x-hidden">
+
+        <!-- Navigation -->
+        <nav class="unikal-blue text-white shadow-2xl sticky top-0 z-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between h-20 items-center">
+
+                    <!-- Logo & Text -->
+                    <div class="flex items-center space-x-3 group cursor-pointer">
+                        <div
+                            class="bg-white p-2 rounded-2xl rotate-3 group-hover:rotate-0 transition-transform duration-300 shadow-lg">
+                            <!-- <span class="unikal-text font-black text-2xl">UK</span> -->
+                            <img src="{% static 'src/imgs/uk.jpg' %}" alt="" class="h-10 w-10">
+                        </div>
+                        <div class="hidden sm:block">
+                            <span class="text-lg font-extrabold block leading-none tracking-tight">Université de
+                                Kalemie</span>
+                            <span
+                                class="text-[10px] uppercase tracking-[0.2em] text-blue-300 font-semibold">Bibliothèque
+                                Centrale</span>
+                        </div>
+                    </div>
+
+                    <!-- Desktop Menu -->
+                    <div class="hidden md:flex space-x-8 items-center font-semibold">
+                        <a href="/" class="relative hover:text-blue-200 transition py-2 group">
+                            Accueil
+                            <span
+                                class="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-300 transition-all group-hover:w-full"></span>
+                        </a>
+
+                        {% if user.is_authenticated %}
+                        <a href="{% url 'student_dashboard' %}"
+                            class="relative hover:text-blue-200 transition py-2 group">
+                            Librairie
+                            <span
+                                class="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-300 transition-all group-hover:w-full"></span>
+                        </a>
+                        <div
+                            class="flex items-center bg-white/10 border border-white/20 rounded-full pl-2 pr-4 py-1 space-x-2">
+                            <div class="w-7 h-7 bg-blue-500 rounded-full flex items-center justify-center text-xs">
+                                {{ user.username|slice:":1"|upper }}
+                            </div>
+                            <span class="text-sm">{{ user.username }}</span>
+                        </div>
+                        <a href="{% url 'logout' %}"
+                            class="bg-red-500 hover:bg-red-600 px-5 py-2.5 rounded-xl text-sm font-bold shadow-lg transition-all active:scale-95">Déconnexion</a>
+                        {% endif %}
+                        <a href="{% url 'help' %}" class="relative hover:text-blue-200 transition py-2 group">
+                            Aide
+                            <span
+                                class="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-300 transition-all group-hover:w-full"></span>
+                        </a>
+                    </div>
+
+                    <!-- Mobile Button -->
+                    <div class="md:hidden">
+                        <button @click="mobileMenu = true"
+                            class="p-2 rounded-xl bg-white/10 hover:bg-white/20 transition">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M4 6h16M4 12h16m-7 6h7"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Mobile Sidebar Overlay -->
+        <div x-show="mobileMenu" x-transition:enter="transition ease-out duration-300"
+            x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
+            x-transition:leave="transition ease-in duration-200" x-transition:leave-start="opacity-100"
+            x-transition:leave-end="opacity-0" @click="mobileMenu = false"
+            class="fixed inset-0 bg-black/60 z-[60] backdrop-blur-sm md:hidden" x-cloak>
+        </div>
+
+        <!-- Mobile Sidebar Content -->
+        <div x-show="mobileMenu" x-transition:enter="transition ease-out duration-300"
+            x-transition:enter-start="translate-x-full" x-transition:enter-end="translate-x-0"
+            x-transition:leave="transition ease-in duration-200" x-transition:leave-start="translate-x-0"
+            x-transition:leave-end="translate-x-full"
+            class="fixed right-0 top-0 h-full w-[80%] max-w-xs bg-white z-[70] shadow-2xl p-6 md:hidden" x-cloak>
+
+            <div class="flex justify-between items-center mb-10">
+                <span class="unikal-text font-black text-xl text-blue-900">Menu</span>
+                <button @click="mobileMenu = false" class="p-2 rounded-full bg-gray-100 text-gray-500">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
+                        </path>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="flex flex-col space-y-6 font-bold text-lg">
+                <!-- Accueil -->
+                <a href="/" class="flex items-center space-x-4 text-gray-700 hover:text-blue-900"
+                    @click="mobileMenu = false">
+                    <span class="p-2 bg-blue-50 rounded-lg text-blue-600">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6">
+                            </path>
+                        </svg>
+                    </span>
+                    <span>Accueil</span>
+                </a>
+
+                <!-- Librairie -->
+                <a href="dashboard/student/" class="flex items-center space-x-4 text-gray-700 hover:text-blue-900"
+                    @click="mobileMenu = false">
+                    <span class="p-2 bg-blue-50 rounded-lg text-blue-600">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253">
+                            </path>
+                        </svg>
+                    </span>
+                    <span>Librairie</span>
+                </a>
+
+                <!-- Aide -->
+                <a href="{% url 'help' %}" class="flex items-center space-x-4 text-gray-700 hover:text-blue-900"
+                    @click="mobileMenu = false">
+                    <span class="p-2 bg-blue-50 rounded-lg text-blue-600">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z">
+                            </path>
+                        </svg>
+                    </span>
+                    <span>Aide</span>
+                </a>
+
+                <hr class="border-gray-100">
+
+                {% if user.is_authenticated %}
+                <!-- Infos Utilisateur -->
+                <div class="p-4 bg-gray-50 rounded-2xl border border-gray-100 mb-4">
+                    <p class="text-xs text-gray-400 uppercase mb-1">Connecté en tant que</p>
+                    <p class="text-blue-900">{{ user.username }}</p>
+                </div>
+
+                <!-- Déconnexion -->
+                <a href="{% url 'logout' %}" class="text-red-500 hover:text-red-700 flex items-center space-x-4">
+                    <span class="p-2 bg-red-50 rounded-lg text-red-500">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1">
+                            </path>
+                        </svg>
+                    </span>
+                    <span>Déconnexion</span>
+                </a>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Contenu Principal avec animation de chargement HTMX -->
+        <main class="min-h-screen relative">
+            <div id="loader" class="htmx-indicator fixed top-24 right-8 z-[100]">
+                <div class="animate-spin rounded-full h-8 w-8 border-4 border-blue-900 border-t-transparent"></div>
+            </div>
+
+            <div class="animate-fade-in">
+                {% block content %}{% endblock %}
+            </div>
+        </main>
+
+        <!-- Footer Magnifique -->
+        <footer class="bg-white border-t border-gray-100 py-12">
+            <div class="max-w-7xl mx-auto px-4 text-center">
+                <div class="mb-6 inline-block bg-gray-50 p-3 rounded-2xl">
+                    <span class="unikal-text font-black">UNIKAL</span>
+                </div>
+                <p class="text-gray-400 text-sm font-medium tracking-wide">
+                    &copy; 2026 Université de Kalemie
+                </p>
+            </div>
+        </footer>
+
+        <style>
+            .animate-fade-in {
+                animation: fadeIn 0.5s ease-out;
+            }
+
+            @keyframes fadeIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(10px);
+                }
+
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            .htmx-indicator {
+                display: none;
+            }
+
+            .htmx-request .htmx-indicator {
+                display: block;
+            }
+
+            .htmx-request.htmx-indicator {
+                display: block;
+            }
+        </style>
+    </body>
+
+</html>

@@ -1,0 +1,87 @@
+<div id="resources" class="lg:col-span-2 space-y-6">
+    <div>
+        <div class="flex flex-wrap items-center justify-between gap-4 animate-up" style="animation-delay: 0.3s">
+            <h3 class="text-xl font-black text-gray-900">Ressources disponibles</h3>
+            <div class="flex bg-gray-100 p-1 rounded-xl">
+                <button hx-get="all_resources/" hx-target="#resources" hx-trigger="click"
+                    class="px-4 py-2 text-gray-500 rounded-lg text-[10px] font-black uppercase tracking-widest hover:text-gray-700">Tout</button>
+                <button hx-get="books_resources/" hx-target="#resources" hx-trigger="click"
+                    class="px-4 py-2 text-gray-500 rounded-lg text-[10px] font-black uppercase tracking-widest hover:text-gray-700">Livres</button>
+
+                <button hx-get="courses_resources/" hx-target="#resources" hx-trigger="click"
+                    class="px-4 py-2 text-gray-500 rounded-lg text-[10px] font-black uppercase tracking-widest hover:text-gray-700">Cours</button>
+                <button hx-get="memories_resources/" hx-target="#" hx-trigger="click"
+                    class="px-4 py-2 bg-white text-blue-700 shadow-sm rounded-lg text-[10px] font-black uppercase tracking-widest">Memoires</button>
+            </div>
+        </div>
+
+        <div id="search-results" class="grid sm:grid-cols-2 gap-6 animate-up" style="animation-delay: 0.4s">
+            {% if user.profile.has_paid_fees %}
+            {% for resource in resources %}
+            <div
+                class="group bg-white rounded-[2.5rem] border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-500 overflow-hidden">
+                <div class="h-44 bg-slate-50 flex items-center justify-center relative">
+                    <!-- Icône dynamique selon la catégorie -->
+                    <div
+                        class="w-16 h-16 bg-white rounded-2xl shadow-inner flex items-center justify-center text-blue-600 group-hover:scale-110 transition-transform duration-500">
+                        {% if resource.category == 'book' %}
+                        <i data-lucide="book" class="w-8 h-8"></i>
+                        {% elif resource.category == 'course' %}
+                        <i data-lucide="file-text" class="w-8 h-8"></i>
+                        {% else %}
+                        <i data-lucide="graduation-cap" class="w-8 h-8"></i>
+                        {% endif %}
+                    </div>
+                    <span
+                        class="absolute bottom-4 left-6 px-3 py-1 bg-blue-900/5 text-blue-900 text-[9px] font-black uppercase tracking-widest rounded-full">
+                        {{ resource.resource_type|default:"Archive" }}
+                    </span>
+                </div>
+
+                <div class="p-8">
+                    <h4 class="font-black text-gray-900 mb-2 line-clamp-2 leading-tight min-h-[3rem]">
+                        {{ resource.title }}
+                    </h4>
+                    <div class="flex items-center text-gray-400 text-[11px] mb-6">
+                        <i data-lucide="user" class="w-3 h-3 mr-2"></i>
+                        {{ resource.author }}
+                    </div>
+
+                    <div class="flex items-center justify-between pt-4 border-t border-gray-50">
+                        <div class="flex items-center">
+                            <div
+                                class="w-2 h-2 rounded-full mr-2 {% if resource.stock_quantity > 0 %}bg-green-500{% else %}bg-red-500{% endif %}">
+                            </div>
+                            <span class="text-[10px] font-bold text-gray-500">Stock:
+                                {{ resource.stock_quantity }}</span>
+                        </div>
+
+                        {% if resource.digital_file %}
+                        <a href="{{ resource.digital_file.url }}"
+                            class="flex items-center space-x-2 text-blue-600 hover:text-blue-800 transition">
+                            <span class="text-[10px] font-black uppercase tracking-tighter">Accéder</span>
+                            <i data-lucide="external-link" class="w-4 h-4"></i>
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-span-full py-20 text-center">
+                <i data-lucide="folder-search" class="w-12 h-12 mx-auto text-gray-200 mb-4"></i>
+                <p class="text-gray-400 italic font-medium">Aucun document trouvé.</p>
+            </div>
+            {% endfor %}
+            {% else %}
+            <div
+                class="col-span-full py-20 text-center bg-gray-50 rounded-[3rem] border-2 border-dashed border-gray-100">
+                <i data-lucide="lock" class="w-12 h-12 mx-auto text-gray-300 mb-4"></i>
+                <h4 class="text-gray-900 font-black">Accès Verrouillé</h4>
+                <p class="text-gray-400 text-sm max-w-xs mx-auto mt-2">Validez vos frais académiques pour
+                    explorer
+                    les ressources de l'UNIKAL.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>

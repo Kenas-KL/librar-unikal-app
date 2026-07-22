@@ -1,0 +1,21 @@
+{% if resources %}
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    {% for resource in resources %}
+    <div class="p-4 bg-white rounded-xl shadow border border-gray-100">
+        <h3 class="font-bold text-blue-950">{{ resource.title }}</h3>
+        <p class="text-sm text-gray-500">{{ resource.author }}</p>
+        {% if resource.digital_file %}
+        <a href="{{ resource.digital_file.url }}"
+            class="flex items-center space-x-2 text-blue-600 hover:text-blue-800 transition">
+            <span class="text-[10px] font-black uppercase tracking-tighter">Accéder</span>
+            <i data-lucide="external-link" class="w-4 h-4"></i>
+        </a>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="p-6 text-center text-gray-500 bg-gray-50 rounded-xl">
+    Aucun résultat trouvé pour votre recherche.
+</div>
+{% endif %}

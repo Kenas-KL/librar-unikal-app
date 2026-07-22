@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}Connexion Étudiant | UNIKAL{% endblock %}
+
+{% block content %}
+<div class="min-h-[802px] flex items-center justify-center px-4">
+    <div class="max-w-md w-full bg-white rounded-3xl shadow-2xl overflow-hidden border border-gray-100">
+        <div class="unikal-blue p-8 text-white text-center">
+            <h2 class="text-3xl font-bold">Portail Étudiant</h2>
+            <p class="text-blue-200 mt-2">Entrez vos accès pour accéder à la bibliothèque</p>
+        </div>
+        
+        <form method="POST" class="p-8 space-y-6">
+            {% csrf_token %}
+            
+            <!-- Messages d'erreur -->
+            {% if messages %}
+                {% for message in messages %}
+                <div class="p-4 rounded-lg {% if message.tags == 'error' %}bg-red-50 text-red-700 border border-red-200{% else %}bg-green-50 text-green-700 border border-green-200{% endif %} text-sm">
+                    {{ message }}
+                </div>
+                {% endfor %}
+            {% endif %}
+
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-2">Numéro de Matricule</label>
+                <input type="text" name="registration_number" required
+                    class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
+                    placeholder="Ex: 22/UK/1234">
+            </div>
+
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-2">Mot de passe</label>
+                <input type="password" name="password" required
+                    class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
+                    placeholder="••••••••">
+            </div>
+
+            <button type="submit" 
+                class="w-full unikal-blue text-white py-4 rounded-xl font-bold text-lg hover:bg-blue-800 transition transform hover:scale-[1.02] active:scale-95 shadow-lg">
+                Se connecter
+            </button>
+
+            <div class="text-center">
+                <a href="{% url 'help' %}" class="text-sm text-gray-500 hover:text-blue-600 transition">
+                    Mot de passe oublié ou problème de matricule ?
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

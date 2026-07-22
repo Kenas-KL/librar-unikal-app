@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}Aide & Support | UNIKAL{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto px-4 py-12">
+    <!-- Header -->
+    <div class="text-center mb-12">
+        <h2 class="text-3xl font-extrabold unikal-text">Centre d'Assistance</h2>
+        <p class="mt-4 text-gray-600">Tout ce que vous devez savoir pour utiliser la bibliothèque numérique de l'Université de Kalemie.</p>
+    </div>
+
+    <!-- FAQ avec Alpine.js -->
+    <div class="space-y-4" x-data="{ active: null }">
+        
+        <!-- Question 1 -->
+        <div class="border border-gray-200 rounded-xl bg-white overflow-hidden">
+            <button @click="active !== 1 ? active = 1 : active = null" 
+                    class="w-full flex justify-between items-center p-5 text-left font-semibold hover:bg-gray-50 transition">
+                <span>Comment me connecter pour la première fois ?</span>
+                <svg class="w-5 h-5 transition-transform" :class="active === 1 ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            </button>
+            <div x-show="active === 1" x-collapse x-cloak class="p-5 border-t border-gray-100 text-gray-600 leading-relaxed">
+                Utilisez votre **numéro de matricule** officiel fourni par l'apparition. Si c'est votre première connexion, votre mot de passe par défaut est votre matricule. Nous vous recommandons de le changer dès votre première session.
+            </div>
+        </div>
+
+        <!-- Question 2 -->
+        <div class="border border-gray-200 rounded-xl bg-white overflow-hidden">
+            <button @click="active !== 2 ? active = 2 : active = null" 
+                    class="w-full flex justify-between items-center p-5 text-left font-semibold hover:bg-gray-50 transition">
+                <span>Pourquoi je ne peux pas télécharger un document ?</span>
+                <svg class="w-5 h-5 transition-transform" :class="active === 2 ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            </button>
+            <div x-show="active === 2" x-collapse x-cloak class="p-5 border-t border-gray-100 text-gray-600">
+                L'accès aux ressources numériques (PDF, cours, mémoires) est réservé aux étudiants en règle avec les frais académiques. Si vous avez payé mais n'avez pas accès, veuillez passer au service des finances pour la validation de votre statut.
+            </div>
+        </div>
+
+        <!-- Question 3 -->
+        <div class="border border-gray-200 rounded-xl bg-white overflow-hidden">
+            <button @click="active !== 3 ? active = 3 : active = null" 
+                    class="w-full flex justify-between items-center p-5 text-left font-semibold hover:bg-gray-50 transition">
+                <span>"Session active ailleurs" : que faire ?</span>
+                <svg class="w-5 h-5 transition-transform" :class="active === 3 ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            </button>
+            <div x-show="active === 3" x-collapse x-cloak class="p-5 border-t border-gray-100 text-gray-600">
+                Pour garantir la sécurité de votre compte, une seule connexion simultanée est autorisée. Si vous avez oublié de vous déconnecter sur un autre appareil, attendez 15 minutes ou essayez de vous reconnecter pour forcer la fermeture de l'ancienne session.
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Contact Support -->
+    <div class="mt-16 bg-blue-50 border border-blue-100 rounded-2xl p-8 flex flex-col md:flex-row items-center justify-between">
+        <div>
+            <h4 class="text-xl font-bold unikal-text">Vous avez toujours besoin d'aide ?</h4>
+            <p class="text-blue-700">Contactez le service technique de la bibliothèque.</p>
+        </div>
+        <a href="mailto:support@unikal.ac.cd" class="mt-6 md:mt-0 unikal-blue text-white px-6 py-3 rounded-xl font-bold hover:bg-blue-800 transition">
+            Contacter le Support
+        </a>
+    </div>
+</div>
+{% endblock %}
